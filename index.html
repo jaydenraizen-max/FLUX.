@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flux</title><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Flux"><meta name="theme-color" content="#FFE8D8">
+<meta name="claude:search" content="Flux, a daily planner for a university student. Paste tomorrow’s lecture timetable and it builds the whole day around it: study blocks, recall, coding and other skills, meals and church. A proportional timeline, tick-off, streak, weekly review and a short study-habits test. Works on phone and laptop and saves on the device.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF2E8;--wall:radial-gradient(70% 50% at 88% 0%,rgba(255,155,92,.55),transparent 70%),radial-gradient(60% 45% at 4% 22%,rgba(234,214,255,.95),transparent 70%),radial-gradient(75% 50% at 50% 100%,rgba(255,203,175,.85),transparent 70%),linear-gradient(180deg,#FFF7F1,#FFE4D2);
+--glass:rgba(255,255,255,.64);--glass2:rgba(255,255,255,.55);--edge:rgba(255,255,255,.92);--ln:rgba(120,70,40,.12);--sh:0 8px 30px rgba(190,100,50,.16);--ink:#1A120D;--mut:rgba(70,45,30,.64);
+--ac:#FF9B5C;--acT:#C4581B;--on:#2A1608;--btn:#16110E;--btnT:#FFF7F1;--grn:#FF9B5C;
+--lec:#6C8CFF;--study:#F27B35;--skill:#A87CF2;--life:#E9A21B;--soul:#F0658F;--oth:#A09890;
+--t1:#D6EBFF;--t1c:#17426E;--t2:#EAD9FF;--t2c:#3E2A7A;--t3:#FFD6E3;--t3c:#7A1F44}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#130D0A;--wall:radial-gradient(65% 45% at 90% 0%,rgba(255,155,92,.38),transparent 70%),radial-gradient(55% 40% at 0% 25%,rgba(190,150,255,.26),transparent 70%),radial-gradient(60% 45% at 60% 100%,rgba(255,127,168,.2),transparent 70%);
+--glass:rgba(255,255,255,.075);--glass2:rgba(255,255,255,.11);--edge:rgba(255,255,255,.16);--ln:rgba(255,255,255,.11);--sh:0 10px 34px rgba(0,0,0,.5);--ink:#FFF4EC;--mut:rgba(255,236,224,.64);
+--acT:#FFB07F;--btn:#FFF7F1;--btnT:#16110E;--lec:#7FA0FF;--study:#FF8A4C;--skill:#B994FF;--life:#F5B544;--soul:#FF7FA8;--oth:#B0A89F;
+--t1:rgba(110,170,255,.2);--t1c:#BFDDFF;--t2:rgba(190,150,255,.22);--t2c:#E2D2FF;--t3:rgba(255,127,168,.2);--t3c:#FFC9DB}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:var(--wall)}
+h1,h2,.big,.big2,.stat b,.tile b,.brand{font-family:"Playfair Display",Georgia,serif;font-style:italic}
+h1{font-size:40px;line-height:1.05;font-weight:500;letter-spacing:-.5px;margin:0}h2{font-size:22px;font-weight:500;margin:0 0 6px}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:2px solid var(--acT);outline-offset:2px}
+.app{display:grid;grid-template-columns:1fr;min-height:100vh}main{padding:18px 16px 150px;width:100%;max-width:760px;margin:0 auto}
+.panel,nav,.seg{-webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%)}
+nav{position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:5;display:flex;gap:2px;background:var(--glass);border:1px solid var(--edge);border-radius:28px;padding:6px;box-shadow:var(--sh),inset 0 1px 0 rgba(255,255,255,.2)}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;padding:7px 2px;border-radius:22px;color:var(--mut);font-size:11px;font-weight:600}nav button.on{color:var(--ink);background:color-mix(in srgb,var(--ac) 26%,transparent)}nav button.on svg{color:var(--acT)}.brand{display:none}
+@media(min-width:900px){.app{grid-template-columns:270px 1fr}main{padding:44px 44px 70px}
+nav{position:sticky;top:16px;left:auto;right:auto;bottom:auto;margin:16px 0 16px 16px;height:calc(100vh - 32px);flex-direction:column;border-radius:26px;padding:24px 12px;gap:4px;justify-content:flex-start}
+nav button{flex:none;flex-direction:row;gap:12px;padding:11px 14px;border-radius:14px;font-size:15px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:26px;padding:0 14px 20px}.brand i{width:28px;height:28px;border-radius:9px;background:linear-gradient(145deg,#FFCBAF,#FF9B5C);display:block}}
+.cap{font-size:13px;color:var(--mut);font-weight:600;margin-bottom:2px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.sub{color:var(--mut);margin:6px 0 16px}
+.seg{display:inline-flex;background:var(--glass);border:1px solid var(--edge);border-radius:999px;padding:3px}.seg button{border:0;background:none;padding:6px 15px;border-radius:999px;font-size:14px;font-weight:600;color:var(--mut)}.seg button.on{background:var(--btn);color:var(--btnT)}
+input[type=date],input[type=time],input[type=number],input[type=text],textarea{background:var(--glass2);border:1px solid var(--edge);border-radius:14px;padding:10px 12px;min-width:0;font-size:16px;color-scheme:light dark}textarea{width:100%;min-height:110px;resize:vertical}
+.btn{border:0;background:var(--btn);color:var(--btnT);font-weight:650;padding:12px 20px;border-radius:999px;box-shadow:0 6px 16px rgba(60,30,10,.22)}.btn.ghost{background:var(--glass2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--edge)}.btn.sm{padding:7px 14px;font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.prog{height:8px;border-radius:8px;background:var(--glass2);overflow:hidden;margin:12px 0 4px}.prog i{display:block;height:100%;background:linear-gradient(90deg,#FFCBAF,#FF9B5C);border-radius:8px;transition:width .4s}
+.panel{background:var(--glass);border:1px solid var(--edge);border-radius:24px;padding:16px;margin-bottom:16px;box-shadow:var(--sh),inset 0 1px 0 rgba(255,255,255,.2)}.panel.grp{padding:0;overflow:hidden}.mut{color:var(--mut);font-size:14px}
+.big2{font-size:52px;font-weight:500;letter-spacing:-1px;line-height:1;color:var(--acT)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:6px}.tile{border-radius:20px;padding:12px 14px}.tile span{display:block;font-size:12px;font-weight:600;opacity:.8}.tile b{display:block;font-size:30px;font-weight:500;line-height:1.15}.tile small{font-size:14px;font-weight:400}
+.t1{background:var(--t1);color:var(--t1c)}.t2{background:var(--t2);color:var(--t2c)}.t3{background:var(--t3);color:var(--t3c)}
+.sec{font-size:13px;font-weight:600;color:var(--mut);margin:20px 0 7px 8px}
+.rw{--c:var(--oth);display:flex;gap:12px;align-items:center;padding:12px 14px;border-top:1px solid var(--ln)}.grp>.rw:first-child{border-top:0}
+.rw.now{background:color-mix(in srgb,var(--ac) 18%,transparent);box-shadow:inset 3px 0 0 var(--ac)}.rw.done .tt{text-decoration:line-through;color:var(--mut)}.rw.done .ic{opacity:.45}
+.ic{flex:none;width:36px;height:36px;border-radius:12px;background:linear-gradient(150deg,color-mix(in srgb,var(--c) 65%,#fff),var(--c));color:#fff;display:grid;place-items:center;box-shadow:0 2px 6px rgba(90,40,10,.2),inset 0 1px 0 rgba(255,255,255,.4)}.bd{flex:1;min-width:0}.tt{font-weight:600;font-size:16px;line-height:1.3}.mt{color:var(--mut);font-size:13px}
+.tick{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--mut);background:none;color:transparent;display:grid;place-items:center;padding:0}.rw.done .tick{background:var(--ac);border-color:var(--ac);color:var(--on)}
+.gap{padding:8px 14px 8px 62px;color:var(--mut);font-size:12.5px;border-top:1px solid var(--ln)}
+.nowline{display:flex;align-items:center;gap:8px;color:#E5484D;font-weight:600;font-size:12px;padding:6px 14px}.nowline:after{content:"";flex:1;height:1.5px;background:#E5484D}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}.chip{border:1px solid var(--edge);background:var(--glass2);border-radius:999px;padding:5px 12px;font-weight:600;font-size:13px;color:var(--mut)}.chip.on{background:var(--ac);border-color:var(--ac);color:var(--on)}
+.lk{border:0;background:none;color:var(--acT);font-weight:600;padding:4px;font-size:15px}
+.fm{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.fm input[type=text]{flex:1 1 160px}
+.steps{display:grid;gap:12px;margin:14px 0}.steps div{display:flex;gap:12px;align-items:center}.steps b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--btn);color:var(--btnT);display:grid;place-items:center}
+.li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--ln)}.li:first-of-type{border:0}
+.sw{width:51px;height:31px;border-radius:20px;border:0;background:var(--glass2);box-shadow:inset 0 0 0 1px var(--edge);position:relative;flex:none;padding:0}.sw:after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.3);transition:left .2s}.sw.on{background:var(--ac);box-shadow:none}.sw.on:after{left:22px}
+.big{font-size:64px;font-weight:500;letter-spacing:-1px;line-height:1;color:var(--acT)}
+.opt{display:block;width:100%;text-align:left;margin:0;padding:15px 4px;border:0;border-top:1px solid var(--ln);background:none;font-weight:500;font-size:17px}.opt:first-of-type{border:0}
+.wk{display:flex;gap:6px;margin-top:12px}.wk span{flex:1;text-align:center;padding:9px 0;border-radius:999px;background:var(--glass2);font-size:12px;font-weight:600;color:var(--mut)}.wk span.on{background:var(--ac);color:var(--on)}
+.cols{display:grid;gap:16px}@media(min-width:900px){.cols{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png"></head><body><div class="app"><nav id="nav"></nav><main id="app"></main></div>
+<script>
+const KEY="myday_v3",DN=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const $=s=>document.getElementById(s),E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const plus=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)},uid=()=>Math.random().toString(36).slice(2,9);
+const fmt=m=>{m=((m%1440)+1440)%1440;let h=Math.floor(m/60),a=h>=12?"PM":"AM";return(h%12||12)+":"+String(m%60).padStart(2,"0")+" "+a};
+const hh=m=>String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0"),tm=t=>{const[a,b]=t.split(":");return+a*60+ +b};
+const CAT={LECTURE:"lec",STUDY:"study",PERSONAL:"study",READ:"study",REST:"life",RECALL:"study",CODING:"skill",HACKING:"skill",WEB:"skill",TPG:"skill",MEAL:"life",EXERCISE:"life",CHORES:"life",DEVOTION:"soul",CHURCH:"soul",PLAN:"oth"};
+const LAB={LECTURE:"Lecture",STUDY:"Study",PERSONAL:"Personal study",READ:"Daily reading",REST:"Rest",RECALL:"Recall",CODING:"Skill",HACKING:"Skill",WEB:"Skill",TPG:"Skill",MEAL:"Meal",EXERCISE:"Health",CHORES:"Chores",DEVOTION:"Devotion",CHURCH:"Church",PLAN:"Planning"};
+const PATH={book:'<path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z"/><path d="M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/>',code:'<path d="M8 8l-4 4 4 4M16 8l4 4-4 4"/>',shield:'<path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/>',bolt:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',cup:'<path d="M5 8h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM17 9h2a2 2 0 0 1 0 4h-2"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>',heart:'<path d="M12 20s-7-4.500-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.500-7 10-7 10z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',check:'<path d="M5 12.500l4.500 4.500L19 7.500"/>',today:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>',tonight:'<path d="M20 14.500A8 8 0 1 1 9.500 4a6.500 6.500 0 0 0 10.500 10.500z"/>',routine:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',progress:'<path d="M5 20V10M12 20V4M19 20v-7"/>'};
+const IC={LECTURE:"book",STUDY:"bolt",PERSONAL:"bolt",RECALL:"bolt",READ:"book",CODING:"code",HACKING:"shield",WEB:"code",TPG:"code",MEAL:"cup",EXERCISE:"heart",CHORES:"clock",DEVOTION:"sun",CHURCH:"sun",PLAN:"clock",REST:"cup"};
+const ico=(k,z)=>`<svg viewBox="0 0 24 24" width="${z||20}" height="${z||20}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PATH[k]}</svg>`;
+/* ---------- study-habits test ---------- */
+const Q=[["When is your mind sharpest?",["Morning","Afternoon","Evening or night","Not sure"]],["Your first hour after waking feels…",["Alert","Foggy but okay","I need a long time"]],["How long can you read before your attention drifts?",["About 15 min","About 30 min","45 min or more"]],["While studying, how often do you reach for your phone?",["Every few minutes","Sometimes","Rarely"]],["How much do you usually sleep?",["Under 6 hours","6 to 7 hours","7 to 9 hours","It varies"]],["What helps you remember best?",["Diagrams and notes","Solving problems","Explaining it aloud","Diagrams and problems"]],["A day after a lecture, you remember…",["Very little","The main ideas","Most of it"]],["When a topic gets hard, you…",["Give up or avoid it","Switch topics","Push through"]],["How stressed do tests make you?",["Very","Somewhat","Little"]],["When does your energy dip?",["After meals","In the evening","Rarely","Not sure"]]];
+function score(a){const g=i=>a[i]||0,peak=g(0)>2?3:g(0),style=["visual","practice","explain","mixed"][g(5)];
+ const mth={visual:"draw a diagram, then recall it",practice:"solve problems, then check errors",explain:"explain it aloud as if teaching",mixed:"draw a diagram, then solve problems"}[style],t=[];
+ if(g(4)===0)t.push("Sleep is your biggest lever. Aim for 7 hours; memory is stored while you sleep.");
+ if(g(4)===3)t.push("Your sleep changes daily. Keep one fixed wake-up time, even at weekends.");
+ if(g(3)===0)t.push("Put your phone in your bag during study blocks and check it only at breaks.");
+ if(g(6)===0)t.push("Do a 10-minute recall after every lecture. It stops forgetting before it starts.");
+ if(g(7)===0)t.push("Use the 10-minute rule: start the hard topic for 10 minutes with the easiest question.");
+ if(g(8)===0)t.push("Practise timed past questions weekly, and breathe in for 4 and out for 6 before a test.");
+ if(g(9)===0)t.push("Eat lighter at lunch and walk 10 minutes. Do practice, not new topics, after meals.");
+ if(g(0)>2)t.push("You’re not sure when you focus best, so study blocks rotate through the day. Rate your focus after each block and the best time shows up in Progress.");
+ t.push("Take a 5-minute break between study blocks.");
+ return{rot:peak===3?1:0,after:[360,780,1020,360][peak],sess:[25,40,50][g(2)],cnt:g(3)===0&&g(2)===0?2:3,style,mth,tips:t,lbl:["morning","afternoon","evening","not yet known"][peak]}}
+/* ---------- state ---------- */
+const DEF=()=>({set:{wake:360,sleep:1320,buf:20},
+skills:[{n:"Devotion and prayer",tag:"DEVOTION",m:15,d:[0,1,2,3,4,5,6],on:1},{n:"Typing practice",tag:"CODING",m:10,d:[0,1,2,3,4,5,6],on:1},{n:"Python (CS50P)",tag:"CODING",m:45,d:[0,3],on:1},{n:"HTB Academy",tag:"HACKING",m:45,d:[1,5],on:1},{n:"Front-end web dev",tag:"WEB",m:60,d:[5],on:1},{n:"TPG 2.0 milestone",tag:"TPG",m:45,d:[5],on:1},{n:"Exercise",tag:"EXERCISE",m:30,d:[0,2,4],on:1},{n:"Chores and laundry",tag:"CHORES",m:40,d:[5,6],on:1}],
+fixed:[{n:"Church",tag:"CHURCH",s:1080,e:1200,d:[1,5]},{n:"Church",tag:"CHURCH",s:420,e:660,d:[6]}],
+courses:[["COS101",3],["CHM101",2],["MTH101",2],["PHY101",2],["GST111",1],["FBIO101",1],["FMEE101",1],["CHM107",1],["PHY107",1],["FGNS103",1]],
+prof:score({0:3,2:0,3:0,4:3,5:3,6:0,7:0,8:1,9:3}),days:{},wk:{}});
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!S||!S.skills)S=DEF();S.pstudy=S.pstudy||[{n:"Past questions practice",m:40,d:[1,3,5],t:null,on:1}];S.hol=S.hol||[];S.read=S.read||{m:30};S.mode=S.mode||"auto";
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let U={tab:"today",date:plus(new Date().getHours()>=17?1:0),edit:null,q:0,ans:{},test:false,msg:""};
+const holOf=d=>S.mode==="holiday"?{name:"manual switch"}:S.mode==="school"?null:S.hol.find(h=>h.from<=d&&d<=h.to);const wd=d=>(new Date((d||U.date)+"T00:00:00").getDay()+6)%7,day=()=>S.days[U.date]||(S.days[U.date]={lec:[],plan:[]});
+/* ---------- planner engine ---------- */
+function build(){const D=day(),w=wd(),B=S.set.buf,W=S.set.wake,Z=S.set.sleep,P0=S.prof,old=D.plan,H=holOf(U.date),P=H?Object.assign({},P0,{cnt:1}):P0;let out=[],miss=[];
+ (H?[]:D.lec).forEach(l=>out.push({s:l.s,e:l.e,name:l.course+(l.venue?" · "+l.venue:""),tag:"LECTURE",buf:1}));
+ S.fixed.filter(x=>x.d.includes(w)).forEach(x=>out.push({s:x.s,e:x.e,name:x.n,tag:x.tag}));
+ old.filter(t=>t.mine).forEach(t=>out.push(t));S.pstudy.filter(x=>x.on&&x.d.includes(w)&&x.t!=null&&!old.some(t=>t.mine&&t.name===x.n)).forEach(x=>out.push({s:x.t,e:x.t+x.m,name:x.n,tag:"PERSONAL"}));
+ const place=(name,tag,mins,after)=>{const b=()=>out.map(o=>[o.s-(o.buf?B:0),o.e+(o.buf?B:0)]).sort((a,c)=>a[0]-c[0]);let t=Math.max(after,W);
+  for(let k=0;k<60;k++){const c=b().find(x=>t<x[1]&&t+mins>x[0]);if(c){t=c[1];continue}if(t+mins>Z-30)return false;out.push({s:t,e:t+mins,name,tag});return true}return false};
+ if(!place("Lunch","MEAL",45,720))place("Lunch","MEAL",45,W);place("Dinner","MEAL",45,1140);
+ if(!H&&D.lec.length){const cs=[...new Set(D.lec.map(l=>l.course.split(/[·\-]/)[0].trim()))].join(", ");if(!place("Recall: "+cs,"RECALL",30,Math.max(...D.lec.map(l=>l.e))+B))miss.push("Recall")}
+ const act=S.skills.filter(k=>k.on&&(k.d.includes(w)||(H&&["CODING","HACKING","WEB","TPG"].includes(k.tag)))),dn=Math.floor(new Date(U.date+"T00:00:00")/864e5),pool=[];
+ act.filter(k=>k.tag==="DEVOTION").forEach(k=>place(k.n,k.tag,k.m,W)||miss.push(k.n));[H?Math.max(S.read.m,45):S.read.m,20,10].some(x=>place("Daily reading","READ",x,W))||miss.push("Daily reading");
+ S.courses.forEach(c=>{for(let i=0;i<c[1];i++)pool.push(c[0])});const pick=[],yp=new Date(U.date+"T00:00:00");yp.setDate(yp.getDate()-1);const yd=S.days[iso(yp)];if(yd)yd.plan.filter(t=>t.tag==="STUDY"&&!t.done).forEach(t=>{const c=t.name.split(" ")[1].replace(":","");if(pick.length<P.cnt&&!pick.includes(c))pick.push(c)});for(let i=0;pick.length<P.cnt&&i<pool.length*2;i++){const c=pool[(dn*P.cnt+i)%pool.length];if(!pick.includes(c))pick.push(c)}
+ const aft=P.rot?[W,780,1020][dn%3]:P.after;
+ pick.forEach(c=>{const n="Study "+c+": "+P.mth;place(n,"STUDY",P.sess,aft)||place(n,"STUDY",P.sess,W)||miss.push("Study "+c)});
+ S.pstudy.filter(x=>x.on&&x.d.includes(w)&&x.t==null&&!old.some(t=>t.mine&&t.name===x.n)).forEach(x=>place(x.n,"PERSONAL",x.m,aft)||place(x.n,"PERSONAL",x.m,W)||miss.push(x.n));if(H)place("Rest and free time","REST",60,780);act.filter(k=>k.tag!=="DEVOTION").forEach(k=>place(k.n,k.tag,H?Math.round(k.m*2/5)*5:k.m,W)||miss.push(k.n));
+ out.push({s:Z-45,e:Z-30,name:"Check tomorrow’s timetable",tag:"PLAN"});out.sort((a,b)=>a.s-b.s);
+ D.plan=out.map(o=>{const p=old.find(t=>t.name===o.name&&t.s===o.s)||{};return{id:p.id||uid(),s:o.s,e:o.e,name:o.name,tag:o.tag,done:p.done||0,rate:p.rate,mine:o.mine}});
+ U.msg=miss.length?"Couldn’t fit: "+miss.join(", ")+". Shorten a routine or switch it off in Routine.":H?"Holiday mode ("+H.name+"): skills come first and your daily reading stays.":"Your day is built around "+D.lec.length+" lecture"+(D.lec.length===1?"":"s")+"."}
+function parse(txt){const r=[];txt.split("\n").forEach(line=>{const m=line.match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)?\s*(?:-|–|—|to)\s*(\d{1,2})(?::(\d{2}))?\s*(am|pm)?/i);if(!m)return;
+ let h1=+m[1],h2=+m[4],a1=(m[3]||"").toLowerCase(),a2=(m[6]||"").toLowerCase();if(!a1&&!a2){a1=h1>=7&&h1<=11?"am":"pm";a2=h2>=7&&h2<=11&&a1==="am"?"am":"pm"}if(!a2)a2=a1;if(!a1)a1=a2;
+ const c=(h,a)=>(h%12)+(a==="pm"?12:0);let s=c(h1,a1)*60+ +(m[2]||0),e=c(h2,a2)*60+ +(m[5]||0);if(e<=s)e+=720;
+ const rest=(line.slice(0,m.index)+" "+line.slice(m.index+m[0].length)).replace(/[,;|]+/g," ").replace(/\s+/g," ").trim();r.push({id:uid(),course:rest||"Lecture",venue:"",s,e})});return r}
+/* ---------- progress helpers ---------- */
+const GOOD=["STUDY","PERSONAL","READ","RECALL","CODING","HACKING","WEB","TPG"],ok=d=>{const x=S.days[d];return !!x&&x.plan.some(t=>t.done&&GOOD.includes(t.tag))};
+const mon=()=>{const g=new Date(U.date+"T00:00:00");g.setDate(g.getDate()-wd());return g};
+function streak(){let n=0,d=new Date();if(!ok(iso(d)))d.setDate(d.getDate()-1);while(ok(iso(d))){n++;d.setDate(d.getDate()-1)}return n}
+/* ---------- actions ---------- */
+const A={tab:d=>{U.tab=d.v;U.msg=""},date:d=>{U.date=d.v||U.date;U.edit=null;U.msg=""},go:d=>{U.date=plus(+d.n);U.edit=null;U.msg=""},
+ build:()=>build(),toggle:d=>{const p=day().plan.find(t=>t.id===d.id);p.done=p.done?0:1},
+ rate:d=>{day().plan.find(t=>t.id===d.id).rate=+d.r},edit:d=>{U.edit=U.edit===d.id?null:d.id},
+ saveT:d=>{const p=day().plan.find(t=>t.id===d.id);p.name=$("en").value||p.name;p.s=tm($("es").value);p.e=tm($("ee").value);p.mine=1;U.edit=null;day().plan.sort((a,b)=>a.s-b.s)},
+ delT:d=>{const D=day();D.plan=D.plan.filter(t=>t.id!==d.id);U.edit=null},addT:()=>{const p={id:uid(),s:720,e:780,name:"New task",tag:"PLAN",done:0,mine:1};day().plan.push(p);U.edit=p.id},
+ paste:()=>{const r=parse($("paste").value);day().lec.push(...r);U.msg=r.length?r.length+" lecture"+(r.length>1?"s":"")+" added.":"No lectures found. Use a line like MTH101 8-10am.";if(r.length)build()},
+ addL:()=>{const c=$("lc").value.trim();if(!c)return;day().lec.push({id:uid(),course:c,venue:$("lv").value.trim(),s:tm($("ls").value),e:tm($("le").value)});build()},
+ delL:d=>{const D=day();D.lec=D.lec.filter(l=>l.id!==d.id);build()},
+ skOn:d=>{const k=S.skills[+d.i];k.on=k.on?0:1},skDay:d=>{const k=S.skills[+d.i],j=+d.j;k.d=k.d.includes(j)?k.d.filter(x=>x!==j):[...k.d,j]},skDel:d=>{S.skills.splice(+d.i,1)},
+ skAdd:()=>{const n=$("nk").value.trim();if(n)S.skills.push({n,tag:"CODING",m:+$("nm").value||30,d:[0,1,2,3,4,5,6],on:1})},
+ skEd:d=>{const k=S.skills[+d.i],n=$("sn"+d.i).value.trim();if(n)k.n=n;k.m=+$("sm"+d.i).value||k.m},
+ setT:()=>{S.set.wake=tm($("sw").value);S.set.sleep=tm($("sz").value);S.set.buf=+$("sb").value||0},
+ wk:d=>{const k=iso(mon());S.wk[k]=S.wk[k]||{};S.wk[k][d.k]=S.wk[k][d.k]?0:1},
+ start:()=>{U.test=true;U.q=0;U.ans={}},ans:d=>{U.ans[U.q]=+d.j;if(U.q<Q.length-1)U.q++;else{S.prof=score(U.ans);U.test=false}},back:()=>{if(U.q>0)U.q--},
+ psOn:d=>{const p=S.pstudy[+d.i];p.on=p.on?0:1},psDay:d=>{const p=S.pstudy[+d.i],j=+d.j;p.d=p.d.includes(j)?p.d.filter(x=>x!==j):[...p.d,j]},psDel:d=>{S.pstudy.splice(+d.i,1)},
+ psAdd:()=>{const n=$("pnn").value.trim();if(n)S.pstudy.push({n,m:+$("pnm").value||40,d:[0,1,2,3,4,5,6],t:null,on:1})},
+ psEd:d=>{const p=S.pstudy[+d.i],n=$("pn"+d.i).value.trim();if(n)p.n=n;p.m=+$("pm"+d.i).value||p.m;const t=$("pt"+d.i).value;p.t=t?tm(t):null},
+ hlAdd:()=>{const f=$("hf").value,t=$("ht").value;if(f&&t&&f<=t){S.hol.push({name:$("hn").value.trim()||"School break",from:f,to:t});S.hol.sort((a,b)=>a.from<b.from?-1:1)}},hlDel:d=>{S.hol.splice(+d.i,1)},mode:d=>{S.mode=d.v},rdM:()=>{S.read.m=+$("rm").value||30},
+ bkShow:()=>{U.bk=JSON.stringify(S);U.bkm="Copy all of this code."},
+ bkLoad:()=>{try{const o=JSON.parse($("bk").value);if(!o||!o.skills)throw 0;S=o;S.pstudy=S.pstudy||[];S.hol=S.hol||[];S.read=S.read||{m:30};S.mode=S.mode||"auto";U.bk="";U.bkm="Restored. Your progress is back."}catch(e){U.bkm="That code didn’t work. Paste the whole code and try again."}}};
+const RT=["skOn","skDay","skDel","skAdd","skEd","setT","psOn","psDay","psDel","psAdd","psEd","hlAdd","hlDel","mode","rdM"];
+function autoAll(){const k=U.date;[plus(0),plus(1)].forEach(d=>{U.date=d;if(S.days[d]&&S.days[d].plan.length)build()});U.date=k;U.msg=""}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-do]");if(!b)return;A[b.dataset.do](b.dataset);if(RT.includes(b.dataset.do))autoAll();save();render();if(["tab","go","start"].includes(b.dataset.do))window.scrollTo(0,0)});
+document.addEventListener("change",e=>{const b=e.target.closest("[data-on]");if(!b)return;A[b.dataset.on](Object.assign({v:b.value},b.dataset));if(RT.includes(b.dataset.on))autoAll();save();render()});
+/* ---------- views ---------- */
+function vToday(){const D=day(),P=D.plan,n=P.length,dn=P.filter(t=>t.done).length,pc=n?Math.round(dn/n*100):0,isT=U.date===iso(new Date()),now=new Date().getHours()*60+new Date().getMinutes();
+ const d0=new Date(U.date+"T00:00:00"),wdn=d0.toLocaleDateString("en-GB",{weekday:"long"}),dm=d0.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}),rd=P.filter(t=>t.tag==="READ").reduce((a,t)=>a+t.e-t.s,0),H=holOf(U.date);
+ let h=`<div class="cap">${dm}</div><div class="top"><h1>${wdn}</h1><div class="seg"><button class="${U.date===plus(0)?"on":""}" data-do="go" data-n="0">Today</button><button class="${U.date===plus(1)?"on":""}" data-do="go" data-n="1">Tomorrow</button></div></div>
+ <div class="seg" style="margin:0 0 16px" role="group" aria-label="Mode">${[["school","School"],["holiday","Holiday"],["auto","By dates"]].map(m=>`<button class="${S.mode===m[0]?"on":""}" data-do="mode" data-v="${m[0]}">${m[1]}</button>`).join("")}</div>`;
+ if(H)h+=`<div class="panel"><b>Holiday mode: ${E(H.name)}</b><p class="mut" style="margin:4px 0 0">Lectures are off. Skills get double time, and your daily reading stays.</p></div>`;
+ else if(!D.lec.length)h+=`<div class="panel"><b>No lectures added for this day yet</b><p class="mut" style="margin:4px 0 10px">Add the timetable and the plan rebuilds itself.</p><button class="btn sm" data-do="tab" data-v="tonight">Add lectures</button></div>`;
+ h+=`<div class="panel hero"><div class="mut">Today’s progress</div><div class="row" style="justify-content:space-between;align-items:baseline"><div class="big2">${pc}%</div><span class="mut">${dn} of ${n} done</span></div><div class="prog"><i style="width:${pc}%"></i></div>${U.msg?`<p class="mut" style="margin:8px 0 0">${E(U.msg)}</p>`:""}</div><div class="tiles"><div class="tile t1"><span>Tasks done</span><b>${dn}<small>/${n}</small></b></div><div class="tile t2"><span>Day streak</span><b>${streak()}</b></div><div class="tile t3"><span>Reading</span><b>${rd}<small> min</small></b></div></div>`;
+ let prev=null,nl=false;
+ [["Morning",0,720],["Afternoon",720,1020],["Evening",1020,1440]].forEach(g=>{const L=P.filter(t=>t.s>=g[1]&&t.s<g[2]);if(!L.length)return;h+=`<div class="sec">${g[0]}</div><div class="panel grp">`;let first=true;
+  L.forEach(t=>{const c=CAT[t.tag]||"oth",cur=isT&&now>=t.s&&now<t.e;
+   if(isT&&!nl&&!cur&&now<t.s&&(prev===null||now>=prev)){h+=`<div class="nowline">Now ${fmt(now)}</div>`;nl=true}
+   if(!first&&prev!==null&&t.s-prev>=20)h+=`<div class="gap">Free for ${t.s-prev} min</div>`;first=false;
+   h+=`<div class="rw ${t.done?"done":""} ${cur?"now":""}" style="--c:var(--${c})"><div class="ic">${ico(IC[t.tag]||"clock")}</div><div class="bd"><div class="tt">${E(t.name)}</div><div class="mt">${fmt(t.s)} to ${fmt(t.e)} · ${t.e-t.s} min · ${LAB[t.tag]||"Task"}</div>`;
+   if((t.tag==="STUDY"||t.tag==="PERSONAL")&&t.done)h+=`<div class="chips"><span class="mut">Focus</span>${[1,2,3,4,5].map(r=>`<button class="chip ${t.rate===r?"on":""}" data-do="rate" data-id="${t.id}" data-r="${r}">${r}</button>`).join("")}</div>`;
+   if(U.edit===t.id)h+=`<div class="fm"><input type="text" id="en" value="${E(t.name)}"><input type="time" id="es" value="${hh(t.s)}"><input type="time" id="ee" value="${hh(t.e)}"><button class="btn sm" data-do="saveT" data-id="${t.id}">Save</button><button class="btn sm ghost" data-do="delT" data-id="${t.id}">Remove</button></div>`;
+   h+=`</div><button class="lk" data-do="edit" data-id="${t.id}">Edit</button><button class="tick" data-do="toggle" data-id="${t.id}" aria-label="Mark done">${ico("check",16)}</button></div>`;prev=t.e});
+  h+=`</div>`});
+ return h+`<div class="row" style="margin-top:8px"><button class="btn" data-do="build">Rebuild my day</button><button class="btn ghost" data-do="addT">Add a task</button></div><p class="mut">Rebuild keeps tasks you edited or added.</p>`}
+function vTonight(){const D=day();let h=`<h1>Tonight’s timetable</h1><p class="sub">For ${DN[wd()]} ${U.date}.${holOf(U.date)?" This day is in a school break, so lectures are ignored.":" Add the lectures and your day builds itself."}</p>
+ <div class="cols"><div class="panel"><h2>Paste lectures</h2><p class="mut">One per line, like <i>MTH101 8-10am</i> or <i>CHM101 10:00-12:00 Hall B</i>.</p><textarea id="paste"></textarea><div class="row" style="margin-top:10px"><button class="btn" data-do="paste">Add and build</button></div></div>
+ <div class="panel"><h2>Add one lecture</h2><div class="fm"><input type="text" id="lc" placeholder="Course"><input type="text" id="lv" placeholder="Venue (optional)"><input type="time" id="ls" value="08:00"><input type="time" id="le" value="10:00"><button class="btn" data-do="addL">Add</button></div></div></div>
+ <div class="panel"><h2>Lectures (${D.lec.length})</h2>${U.msg?`<p class="mut">${E(U.msg)}</p>`:""}`;
+ if(!D.lec.length)h+=`<p class="mut">None yet. A day without lectures gets more skill time.</p>`;
+ D.lec.slice().sort((a,b)=>a.s-b.s).forEach(l=>h+=`<div class="li"><div><b>${E(l.course)}</b><div class="mut">${fmt(l.s)} to ${fmt(l.e)}${l.venue?" · "+E(l.venue):""}</div></div><button class="lk" data-do="delL" data-id="${l.id}">Remove</button></div>`);
+ return h+`</div><div class="row"><button class="btn" data-do="tab" data-v="today">See my day</button></div>`}
+function vRoutine(){let h=`<h1>Routine</h1><p class="sub">Skills and habits placed in your free time. Then tap Rebuild on Today.</p><div class="panel"><h2>Your day</h2><div class="fm"><label>Wake <input type="time" id="sw" value="${hh(S.set.wake)}" data-on="setT"></label><label>Sleep <input type="time" id="sz" value="${hh(S.set.sleep)}" data-on="setT"></label><label>Travel gap <input type="number" id="sb" value="${S.set.buf}" min="0" max="90" style="width:70px" data-on="setT"> min</label></div></div><div class="panel"><h2>Skills and habits</h2>`;
+ S.skills.forEach((k,i)=>h+=`<div class="li" style="align-items:flex-start;flex-direction:column"><div class="row" style="width:100%;flex-wrap:nowrap"><input type="text" id="sn${i}" value="${E(k.n)}" style="flex:1" data-on="skEd" data-i="${i}"><input type="number" id="sm${i}" value="${k.m}" min="5" step="5" style="width:70px" data-on="skEd" data-i="${i}"><button class="sw ${k.on?"on":""}" data-do="skOn" data-i="${i}" aria-label="Switch on or off"></button></div><div class="chips">${DN.map((d,j)=>`<button class="chip ${k.d.includes(j)?"on":""}" data-do="skDay" data-i="${i}" data-j="${j}">${d}</button>`).join("")}<button class="lk" data-do="skDel" data-i="${i}">Remove</button></div></div>`);
+ return h+`<div class="fm"><input type="text" id="nk" placeholder="New skill, e.g. Guitar"><input type="number" id="nm" value="30" style="width:70px"><button class="btn" data-do="skAdd">Add</button></div><p class="mut">Church is fixed on Tuesday and Saturday evenings and Sunday morning. Lunch, dinner, recall and study for your 10 courses are added for you.</p></div>`+vPersonal()+vBreaks()}
+function vPersonal(){let h=`<div class="panel"><h2>Personal study sessions</h2><p class="mut">Your own study outside lectures: reading ahead, past questions, a book. Leave the start time empty and it finds a free slot.</p><div class="li"><div><b>Daily reading</b><div class="mut">Placed every day, even on holiday.</div></div><div class="row"><input type="number" id="rm" value="${S.read.m}" min="10" step="5" style="width:70px" data-on="rdM"> min</div></div>`;
+ S.pstudy.forEach((p,i)=>h+=`<div class="li" style="align-items:flex-start;flex-direction:column"><div class="row" style="width:100%;flex-wrap:nowrap"><input type="text" id="pn${i}" value="${E(p.n)}" style="flex:1" data-on="psEd" data-i="${i}"><input type="number" id="pm${i}" value="${p.m}" min="10" step="5" style="width:70px" data-on="psEd" data-i="${i}"><button class="sw ${p.on?"on":""}" data-do="psOn" data-i="${i}" aria-label="Switch on or off"></button></div><div class="chips"><input type="time" id="pt${i}" value="${p.t==null?"":hh(p.t)}" data-on="psEd" data-i="${i}" aria-label="Start time">${DN.map((d,j)=>`<button class="chip ${p.d.includes(j)?"on":""}" data-do="psDay" data-i="${i}" data-j="${j}">${d}</button>`).join("")}<button class="lk" data-do="psDel" data-i="${i}">Remove</button></div></div>`);
+ return h+`<div class="fm"><input type="text" id="pnn" placeholder="New session, e.g. Read ahead in CHM101"><input type="number" id="pnm" value="40" style="width:70px"><button class="btn" data-do="psAdd">Add</button></div></div>`}
+function vBreaks(){let h=`<div class="panel"><h2>School breaks</h2><p class="mut">When the mode is set to By dates, these dates switch on holiday mode: lectures are ignored, skills get double time, and a rest block is added. Daily reading always stays.</p>`;
+ if(!S.hol.length)h+=`<p class="mut">No breaks added yet.</p>`;
+ S.hol.forEach((x,i)=>h+=`<div class="li"><div><b>${E(x.name)}</b><div class="mut">${x.from} to ${x.to}</div></div><button class="lk" data-do="hlDel" data-i="${i}">Remove</button></div>`);
+ return h+`<div class="fm"><input type="text" id="hn" placeholder="e.g. Christmas break"><label>From <input type="date" id="hf" value="${U.date}"></label><label>To <input type="date" id="ht" value="${U.date}"></label><button class="btn" data-do="hlAdd">Add</button></div></div>`}
+function vProgress(){const P=S.prof,m=mon(),k=iso(m),wk=S.wk[k]||{};
+ if(U.test){const q=Q[U.q];return `<h1>Study habits check</h1><p class="sub">Question ${U.q+1} of ${Q.length}. Answer honestly; nothing here is graded.</p><div class="prog"><i style="width:${U.q/Q.length*100}%"></i></div><div class="panel"><h2>${q[0]}</h2>${q[1].map((o,j)=>`<button class="opt" data-do="ans" data-j="${j}">${o}</button>`).join("")}${U.q?`<button class="lk" data-do="back">Back</button>`:""}</div>`}
+ const B={m:[],a:[],e:[]};Object.values(S.days).forEach(d=>d.plan.forEach(t=>{if((t.tag==="STUDY"||t.tag==="PERSONAL")&&t.rate)B[t.s<720?"m":t.s<1020?"a":"e"].push(t.rate)}));
+ const av=x=>x.length?(x.reduce((a,b)=>a+b,0)/x.length).toFixed(1)+" from "+x.length+" ratings":"no ratings yet";
+ const days=[0,1,2,3,4,5,6].map(i=>{const d=new Date(m);d.setDate(m.getDate()+i);return`<span class="${ok(iso(d))?"on":""}">${DN[i]}</span>`}).join("");
+ const REV=[["recall","Did same-day recall most days"],["study","Studied every course once"],["code","Had a coding or hacking session"],["tpg","Finished one TPG milestone"],["weak","Noted weak topics for next week"]];
+ return `<h1>Progress</h1><p class="sub">A day counts when you tick a study, recall or skill task.</p><div class="cols"><div class="panel"><div class="big">${streak()}</div><p>day streak</p><div class="wk">${days}</div></div>
+ <div class="panel"><h2>Weekly review</h2>${REV.map(r=>`<div class="li"><span>${r[1]}</span><button class="sw ${wk[r[0]]?"on":""}" data-do="wk" data-k="${r[0]}" aria-label="${r[1]}"></button></div>`).join("")}</div></div>
+ <div class="panel"><h2>When you focus best</h2><p>Morning: <b>${av(B.m)}</b><br>Afternoon: <b>${av(B.a)}</b><br>Evening: <b>${av(B.e)}</b></p><p class="mut">Rate your focus from 1 to 5 after each study block. About 3 ratings per time of day shows your best window.</p></div>
+ <div class="panel"><h2>Your study profile</h2><p>Study blocks: <b>${P.sess} min</b>, <b>${P.cnt}</b> a day. Best time: <b>${P.lbl}</b>. Method: <b>${P.mth}</b>.</p>${P.tips.map(t=>`<div class="li">${E(t)}</div>`).join("")}<p class="mut">This is a study-habits check, not a medical test. If memory, focus or mood troubles you often, see a doctor or the school health centre.</p><button class="btn" data-do="start">Retake the check</button></div><div class="panel"><h2>Save and move your progress</h2><p class="mut">Progress saves on this device by itself. To move it to your phone or laptop, or keep a safe copy, tap Show, copy the code, then paste it into this box on the other device and tap Restore.</p><textarea id="bk" onfocus="this.select()" placeholder="Backup code">${E(U.bk||"")}</textarea><p class="mut">${E(U.bkm||"")}</p><div class="row"><button class="btn" data-do="bkShow">Show my backup code</button><button class="btn ghost" data-do="bkLoad">Restore from code</button></div></div>`}
+const NAV=[["today","Today"],["tonight","Tonight"],["routine","Routine"],["progress","Progress"]];
+function render(){if(U.tab==="today"){const T=day(),nw=new Date().getHours()*60+new Date().getMinutes();if(!T.plan.length){build();U.msg=""}if(U.date===iso(new Date()))T.plan.forEach(t=>{if(t.tag==="LECTURE"&&t.e<=nw&&!t.auto){t.done=1;t.auto=1}});save()}$("nav").innerHTML=`<div class="brand"><i></i>Flux</div>`+NAV.map(n=>`<button class="${U.tab===n[0]?"on":""}" data-do="tab" data-v="${n[0]}">${ico(n[0],22)}<span>${n[1]}</span></button>`).join("");
+ $("app").innerHTML={today:vToday,tonight:vTonight,routine:vRoutine,progress:vProgress}[U.tab]()}
+render();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script></body></html>
